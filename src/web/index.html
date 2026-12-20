@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>Hawa Khabar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#F2F4F7;--card:#fff;--ink:#0B1220;--mute:#5A6475;--rule:#E6E9EF;--line:#D5DAE3;--blue:#1447C0;--ok:#0B5D3B;--okbg:#E7F5EE;--info:#1447C0;--infobg:#E4ECFF;--warn:#9A4A00;--warnbg:#FDEBD3;--bad:#B91C1C;--badbg:#FDE7E7;--disp:Archivo,Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#E4E8EE}
+body{margin:0;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--ground);padding-bottom:73px;box-shadow:0 0 60px rgba(11,18,32,.12)}
+.mute{color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 18px;background:#fff;border-bottom:1px solid var(--rule)}
+.bar .nm{display:flex;flex-direction:column;line-height:1.1}
+.bar .nm b{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.bar .nm span{font-family:"Noto Sans Devanagari",sans-serif;font-weight:500;font-size:12px;color:var(--mute)}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;background:var(--okbg);color:var(--ok);font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#0E7A4E;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,122,78,.5)}70%{box-shadow:0 0 0 8px rgba(14,122,78,0)}100%{box-shadow:0 0 0 0 rgba(14,122,78,0)}}
+.who{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer}
+.hero{background:#3A4658;color:#fff;padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;transition:background .5s;min-height:250px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.pill{background:rgba(0,0,0,.22);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(52px,16.5vw,64px);line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ladder span{background:rgba(255,255,255,.2);border-radius:9px;text-align:center;font-size:14px;font-weight:800;padding:6px 2px 7px;line-height:1.15}
+.ladder small{display:block;font-size:11px;font-weight:600}
+.hlink{align-self:flex-start;border:0;background:none;color:#fff;font:600 13.5px Inter,sans-serif;text-decoration:underline;padding:0;min-height:32px;cursor:pointer}
+.ladder span.on{background:#fff;color:var(--sc)}
+.hero p{font-size:13.5px;line-height:1.4}
+.pad{padding:0 16px}
+.riskc{margin:14px 16px 0;width:calc(100% - 32px);background:#FFF1C2;color:#3D2A00;border:0;border-radius:18px;padding:13px 14px;display:flex;gap:12px;align-items:center;text-align:left;font:inherit;font-size:13.5px;line-height:1.35;cursor:pointer}
+.riskc .ri{flex:none;width:38px;height:38px;border-radius:12px;background:#3D2A00;display:grid;place-items:center}
+.riskc b{display:block;font-size:14.5px}
+.sec{padding:18px 20px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sec h2{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.pg h2{font-size:24px}
+section:not(#v-ask){padding-bottom:26px}
+.pg+.card{margin-top:0}
+.sec span{font-size:12.5px;color:var(--mute);font-weight:500}
+.list{margin:0 16px;background:#fff;border-radius:22px;overflow:hidden}
+.vr+.vr{border-top:1px solid var(--rule)}
+.vr>summary{list-style:none;display:flex;align-items:center;gap:13px;padding:13px 14px;cursor:pointer;min-height:70px}
+.vr>summary::-webkit-details-marker{display:none}
+.ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.ic svg{width:23px;height:23px}
+.ok{color:var(--ok)}.ic.ok{background:var(--okbg)}.info{color:var(--info)}.ic.info{background:var(--infobg)}.warn{color:var(--warn)}.ic.warn{background:var(--warnbg)}.bad{color:var(--bad)}.ic.bad{background:var(--badbg)}
+.tx{display:flex;flex-direction:column;gap:1px}
+.tx small{font-size:12.5px;color:var(--mute);font-weight:500}
+.tx b{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.15}
+.tag{margin-left:auto;flex:none;font-size:12px;font-weight:600;color:var(--mute);background:var(--ground);padding:4px 8px;border-radius:8px;white-space:nowrap}
+.why{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.imp{background:var(--ground);border-radius:14px;padding:11px 13px;font-size:14px}
+.imp b{display:block;font-size:14.5px}
+blockquote{margin:7px 0 0;padding-left:10px;border-left:3px solid var(--line);color:var(--mute);font-size:13px}
+.foot{padding:14px 20px 0;font-size:12.5px;color:var(--mute);text-align:center}
+.card+.card,#p-in .card+.card,#p-out .card+.card{margin-top:14px}
+.card{margin:0 16px;background:#fff;border-radius:22px;padding:18px}
+.card h2{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.wel{padding:22px 20px 4px;display:flex;flex-direction:column;gap:14px}
+.wel h2{font-family:var(--disp);font-weight:900;font-size:clamp(30px,9.2vw,36px);line-height:1.02;letter-spacing:-.025em}
+.wel p{color:#3A4352}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:0 14px;height:50px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+textarea{height:104px;padding:12px 14px;resize:vertical;border-radius:18px;line-height:1.45}
+.wel textarea{border:2px solid var(--blue)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+input[type=file]{padding:12px 14px;height:auto}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;align-items:end}
+.car{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btn{font:700 15px Inter,sans-serif;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:18px;border:0;background:var(--ink);color:#fff;font:800 18px var(--disp);cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.msg{padding:10px 12px;border-radius:12px;background:#FFF1C2;color:#3D2A00;margin-top:10px;font-size:14px}
+.got{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.got span{font-size:13.5px;font-weight:600;background:var(--ground);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+/* chat */
+#v-ask{display:flex;flex-direction:column;height:calc(100dvh - var(--chrome,136px))}
+.chat{flex:1;min-height:0;overflow-y:auto;padding:6px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:92%;border-radius:20px 20px 20px 6px;padding:13px 15px;background:#fff;align-self:flex-start;white-space:pre-wrap;font-size:14.5px;animation:in .2s ease}
+.bub.u{align-self:flex-end;max-width:82%;background:var(--ink);color:#fff;border-radius:20px 20px 6px 20px;font-size:15px}
+.bub .v{display:block;font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.01em;line-height:1.15;margin-bottom:7px}
+.did,.cl{display:flex;flex-wrap:wrap;gap:6px}
+.did{margin-bottom:9px}.cl{margin-top:10px}
+.did span{font-size:12px;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:999px;padding:4px 10px}
+.did span::before{content:"✓ ";font-weight:800}
+.cl span{font-size:12px;font-weight:600;color:var(--blue);background:var(--infobg);border-radius:8px;padding:4px 9px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin-right:4px;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{transform:translateY(-5px);opacity:.5}}
+.askbar{flex:none;background:#fff;border-top:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;font:600 13px Inter,sans-serif;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:999px;padding:0 13px;height:40px;cursor:pointer}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;border-radius:999px;padding:0 16px}
+.ask button{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
+/* air */
+.chart{position:relative;height:160px;display:flex;align-items:flex-end;gap:3px;margin-top:16px;padding-right:76px}
+.chart i{flex:1;border-radius:4px 4px 0 0;background:var(--c);min-height:3px}
+.chart .th{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(11,18,32,.28)}
+.chart .th span{position:absolute;right:0;top:-10px;font-size:11.5px;font-weight:600;color:var(--mute);background:#fff;padding-left:6px}
+.xl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px;padding-right:76px}
+.scale{display:flex;height:14px;margin-top:30px;position:relative}
+.scale b{display:block;height:100%}.scale b:first-child{border-radius:7px 0 0 7px}.scale b:last-of-type{border-radius:0 7px 7px 0}
+.scale u{position:absolute;top:-22px;transform:translateX(-50%);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.scale u::after{content:"";position:absolute;left:50%;top:18px;width:3px;height:22px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.sl{display:flex;font-size:11.5px;color:var(--mute);margin-top:5px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.st em{font-style:normal;font-weight:800;text-align:right}
+.st div div{height:5px;border-radius:3px;background:var(--c);margin-top:4px}
+.tl{list-style:none;padding:0;margin:14px 0 0}
+.tl li{position:relative;padding:0 0 18px 30px}
+.tl li::before{content:"";position:absolute;left:4px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--mute))}
+.tl li::after{content:"";position:absolute;left:10px;top:24px;bottom:2px;width:2px;background:var(--rule)}
+.tl li:last-child::after{display:none}
+.tl b{font-family:var(--disp);font-weight:800;font-size:17px}
+details.q summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:600;margin-top:6px}
+/* nav */
+.nav{position:fixed;z-index:6;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--rule);display:flex;padding:8px 8px max(12px,env(safe-area-inset-bottom))}
+.nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);font:600 12px Inter,sans-serif;padding:4px 0;min-height:52px;cursor:pointer}
+.nav button span{padding:4px 16px;border-radius:999px;display:grid;place-items:center}
+.nav button svg{width:20px;height:20px}
+.nav button[aria-selected=true]{color:var(--ink);font-weight:700}
+.nav button[aria-selected=true] span{background:var(--ink);color:#fff}
+.sm{font-size:13.5px}.wide{width:100%}
+.steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 4px}
+.steps li{flex:1;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 8px;line-height:1.2}
+.steps b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-size:11.5px}
+.steps li.on{border-color:var(--ink);color:var(--ink)}.steps li.on b{background:var(--ink);color:#fff}
+.steps li.done b{background:#0E7A4E;color:#fff}
+.card .steps{margin-bottom:14px}.card .steps li{background:var(--ground)}
+.alt{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.link{border:0;background:none;font:600 14px Inter,sans-serif;color:var(--blue);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.me{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 19px var(--disp)}
+.facts{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;margin:0 0 14px;font-size:14.5px}
+.facts dt{color:var(--mute);font-size:13px;font-weight:600;padding-top:1px}.facts dd{margin:0;font-weight:600}
+.confirm{margin:14px 16px 0;background:var(--infobg);color:#0B2A7A;border-radius:18px;padding:13px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.confirm .btn{align-self:flex-start;min-height:40px}
+dialog{border:0;border-radius:24px;padding:22px 20px 20px;width:min(480px,calc(100% - 24px));max-height:88vh;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+dialog::backdrop{background:rgba(11,18,32,.55)}
+dialog h2{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:-.02em;margin-bottom:8px}
+dialog p{margin:10px 0}
+.stg{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.stg li{background:var(--ground);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;font-size:14px}
+.stg b{display:block;color:var(--c)}
+.demo{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.demo .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;height:auto}
+.demo .btn span{font-weight:500;font-size:13px;color:var(--mute)}
+.demo .btn[data-demo=reset]{border-style:dashed}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:9;animation:in .2s ease;white-space:nowrap}
+/* wide screens: the app on the left, the assistant always open on the right */
+@media(min-width:1100px){
+  html{background:#E4E8EE}
+  .app{max-width:1180px;padding-bottom:84px}
+  .views{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 24px;padding:0 24px;align-items:start}
+  .views>section{grid-column:1}
+  .views>#v-today .hero{border-radius:0 0 22px 22px}
+  #v-ask{display:flex!important;grid-column:2;grid-row:1/span 9;position:sticky;top:74px;height:calc(100vh - 74px - 96px);margin-top:16px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(11,18,32,.06)}
+  #v-ask .chat{background:var(--ground);margin:0 12px;border-radius:16px;padding-top:12px}
+  #v-ask .askbar{border-top:0}
+  #v-ask .sec{padding:16px 18px 10px}
+  #t-ask{display:none!important}
+  .nav{width:min(1180px,100%)}
+  .card,.list,.riskc,.confirm{margin-left:0;margin-right:0}.riskc{width:100%}
+  .sec,.wel,.foot{padding-left:0;padding-right:0}
+}
+/* phones: keep the bar and page headings on one line */
+.bar .nm b,.sec h2{white-space:nowrap}
+.sec{flex-wrap:wrap;row-gap:2px}
+@media(max-width:420px){
+  .bar{padding:10px 14px;gap:8px}
+  .bar .nm b{font-size:17px}
+  .live{padding:5px 9px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="bar">
+  <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#0B1220"/><path d="M8 23c3.5-1 4.5-5.5 8-5.5s3.5 3.5 7 3.5 3.5-3 5-3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="11" r="3.4" fill="#FFC53D"/></svg>
+  <div class="nm"><b>Hawa Khabar</b><span>हवा ख़बर · Delhi NCR</span></div>
+  <div class="live"><i></i><span id="livetxt">Connecting</span></div>
+  <button class="who" id="who" type="button" aria-label="Open your profile" hidden></button>
+</header>
+
+<main class="views">
+<section id="v-today">
+  <div class="hero" id="hero"><div id="stage" style="display:contents"><div class="hrow"><span>Checking the orders in force…</span></div></div></div>
+  <button class="riskc" id="risk" type="button" hidden><span class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.010"/></svg></span><span id="risktxt"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D2A00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-left:auto"><path d="m9 6 6 6-6 6"/></svg></button>
+  <div class="confirm" id="confirm" hidden><span id="confirmtxt"></span><button class="btn" type="button" id="confirmok">I've confirmed it</button></div>
+  <div class="wel" id="welcome">
+    <h2>Delhi's pollution rules change overnight.</h2>
+    <p>In winter the government switches restrictions on and off as the air gets worse: which cars can drive, whether school goes online, working from home. We read every order and tell you what it means for you.</p>
+    <button class="link" type="button" data-how style="align-self:flex-start;min-height:28px;margin-top:-8px">How does this work?</button>
+    <ol class="steps"><li class="on"><b>1</b>Tell us about you</li><li><b>2</b>Check your details</li><li><b>3</b>Get alerts</li></ol>
+    <div><label for="say" style="margin-top:0">Step 1: describe your day in one sentence</label>
+    <textarea id="say" placeholder="For example: I live in Noida Sector 62, drive a 2017 diesel Creta, my daughter is in class 4, I work in Gurugram and my father has asthma."></textarea></div>
+    <button class="cta" id="read" type="button">Next: check my details<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div id="readmsg"></div>
+    <div class="alt"><button class="link" type="button" id="w-form">Fill a short form instead</button><button class="link" type="button" id="w-signin">I already have a profile</button></div>
+    <p class="mute" style="font-size:12.5px;text-align:center">No password. You hear from us only when something changes for you. Guidance, not legal advice.</p>
+  </div>
+  <div id="dash" hidden>
+    <div class="sec"><h2 id="hello">Your day</h2><span>Tap a row to see why</span></div>
+    <div class="list" id="rows"></div>
+    <div class="sec"><h2>Your alerts</h2><span id="prefs"></span></div>
+    <div class="list" id="notes"></div>
+  </div>
+  <div class="foot" id="foot"></div>
+</section>
+
+<section id="v-ask" hidden>
+  <div class="sec pg"><h2>Ask anything</h2><span>Plain answers, with the rule behind them</span></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="askbar">
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="askf"><input id="q" placeholder="Ask about rules, air or your day" autocomplete="off" aria-label="Your question"><button type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  </div>
+</section>
+
+<section id="v-air" hidden>
+  <div class="sec pg"><h2>Air quality</h2><span id="airhint">Delhi</span></div>
+  <div class="card"><h2>Next 48 hours</h2><p class="mute" style="font-size:13.5px">Taller bars mean dirtier air. The dotted lines show where each stage of restrictions usually begins.</p><div id="chart"></div><div id="scale"></div></div>
+  <div class="card"><h2>Stations</h2><div id="stations"></div></div>
+</section>
+
+<section id="v-orders" hidden>
+  <div class="sec pg"><h2>Government orders</h2><span>Read from the official documents</span></div>
+  <div class="card"><ul class="tl" id="tl" style="margin-top:0"></ul></div>
+</section>
+
+<section id="v-profile" hidden>
+  <div class="sec pg"><h2>You</h2><span id="youhint">Set up or sign in</span></div>
+  <div id="p-out">
+    <div class="card"><h2>New here?</h2><p class="mute sm">Set up once, in two short steps. No password.</p>
+      <button class="cta" type="button" id="p-start" style="margin-top:14px">Set up my alerts<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="card"><h2>Already set up?</h2><p class="mute sm">Enter the email you used. We'll send a private link that opens your profile on this device.</p>
+      <label for="semail">Your email</label><input id="semail" type="email" placeholder="you@example.com" autocomplete="email">
+      <button class="btn wide" type="button" id="recover" style="margin-top:10px">Email me a sign-in link</button><div id="recmsg"></div></div>
+  </div>
+  <div id="p-in" hidden>
+    <div class="card"><div class="me"><span class="av" id="pav"></span><div><h2 id="pname"></h2><p class="mute sm" id="pemail"></p></div></div>
+      <dl class="facts" id="pfacts"></dl>
+      <button class="btn wide" type="button" id="p-edit">Edit my details</button></div>
+    <div class="card"><h2>Alerts</h2><p class="sm" id="palerts" style="margin-top:6px"></p><p class="mute sm" style="margin-top:6px">To change this, tell the assistant “only confirmed orders” or “turn heads-ups on”.</p></div>
+    <div class="card"><h2>This device</h2><p class="mute sm">Signing out only forgets your profile on this browser. Your profile and alerts stay active. To come back, ask for a sign-in link.</p>
+      <button class="btn wide" type="button" id="relink" style="margin-top:12px">Email me a sign-in link for another device</button>
+      <button class="btn wide" type="button" id="signout" style="margin-top:8px">Sign out of this browser</button><div id="inmsg"></div></div>
+  </div>
+  <form class="card" id="f" hidden>
+    <ol class="steps" id="fsteps"><li class="done"><b>1</b>Tell us about you</li><li class="on"><b>2</b>Check your details</li><li><b>3</b>Get alerts</li></ol>
+    <h2 id="ftitle">Check your details</h2><p class="mute sm" id="fsub"></p>
+    <div id="formmsg"></div><div class="got" id="understood"></div>
+    <div class="row"><div><label for="name">Name (optional)</label><input id="name" autocomplete="given-name"></div><div><label for="email">Email for alerts</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div></div>
+    <p class="mute" id="emailhelp" style="font-size:12.5px;margin-top:6px"></p>
+    <div class="row"><div><label for="home">Where you live</label><input id="home" placeholder="Noida Sector 62"></div><div><label for="work">Where you work</label><input id="work" placeholder="Gurugram"></div></div>
+    <label>Cars</label><div id="cars"></div><button class="btn" type="button" id="addcar">Add a car</button>
+    <label>Children in school</label><div id="kids"></div><button class="btn" type="button" id="addkid">Add a child</button>
+    <label for="health">Anyone at home with a health condition</label><input id="health" placeholder="father (asthma)">
+    <button class="cta" type="submit" style="margin-top:18px"><span id="fsave">Save and start alerts</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="btn wide" type="button" id="fcancel" style="margin-top:8px">Cancel</button>
+    <div id="savemsg"></div>
+  </form>
+</section>
+
+<section id="v-admin" hidden>
+  <div class="sec pg"><h2>Admin</h2><span>Internal</span></div>
+  <div class="card">
+    <h2>Push a CAQM order</h2>
+    <p class="mute" style="font-size:13.5px">Download the PDF from caqm.nic.in → GRAP → GRAP Orders and upload it. It is read automatically; the fallback fields are used only if reading fails.</p>
+    <label for="apass">Admin passcode</label><input id="apass" type="password" autocomplete="off">
+    <label for="pdf">Order PDF</label><input id="pdf" type="file" accept="application/pdf">
+    <div class="row"><div><label for="ostage">Stage (fallback)</label><select id="ostage"><option value="">From PDF</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <div><label for="oaction">Action (fallback)</label><select id="oaction"><option value="">From PDF</option><option value="invoke">Invoke</option><option value="revoke">Revoke</option></select></div>
+    <div><label for="odate">Date (fallback)</label><input id="odate" type="date"></div></div>
+    <button class="cta" id="up" type="button" style="margin-top:16px">Upload order</button>
+    <div id="upmsg"></div>
+  </div>
+  <div class="card"><h2>Demo controls</h2>
+    <p class="mute sm">For showing the app. Each button uses the admin passcode above. Run them in this order: heads-up, Stage III on, Stage III lifted. Reset puts everything back.</p>
+    <div class="demo">
+      <button class="btn" type="button" data-demo="heads-up"><b>1. Send a heads-up</b><span>Simulates a bad-air forecast; warns people before any order</span></button>
+      <button class="btn" type="button" data-demo="stage3-on"><b>2. Replay: Stage III switched on</b><span>Sends in the real 6 Nov 2026 order PDF</span></button>
+      <button class="btn" type="button" data-demo="stage3-lifted"><b>3. Replay: Stage III lifted</b><span>Sends in the real 17 Nov 2026 order PDF</span></button>
+      <button class="btn" type="button" data-demo="reset"><b>Reset demo</b><span>Back to the real stage; removes demo orders and alerts</span></button>
+    </div>
+    <div id="demomsg"></div></div>
+  <div class="card"><h2>Order timeline</h2><ul class="tl" id="tl2"></ul></div>
+</section>
+
+</main>
+<dialog id="how">
+  <h2>How this works</h2>
+  <p>Every winter Delhi's air turns bad. To cut pollution, the government switches on restrictions in four stages. The plan is called <b>GRAP</b>. The worse the air, the higher the stage, and each stage adds to the ones below it.</p>
+  <ol class="stg">
+    <li style="--c:#A16207"><b>Stage I · Poor air</b>Pollution checks on vehicles. Carry your pollution certificate (PUC). Very old vehicles are not allowed.</li>
+    <li style="--c:#C2410C"><b>Stage II · Very poor air</b>Parking costs more. People who can are asked to work from home.</li>
+    <li style="--c:#B91C1C"><b>Stage III · Severe air</b>Older cars (BS-III petrol, BS-IV diesel) can't be driven in Delhi, Gurugram, Faridabad, Ghaziabad, Noida and Sonipat. Classes up to 5 go hybrid. Offices may run at half strength.</li>
+    <li style="--c:#6B21A8"><b>Stage IV · Emergency</b>Most trucks are stopped from entering Delhi. Classes 6 to 9 and 11 go hybrid. States may add odd-even driving.</li>
+  </ol>
+  <p><b>Who decides?</b> A government body called CAQM. It can switch a stage on or lift it overnight, by a written order.</p>
+  <p><b>What we do.</b> We read each order the day it comes out, check it against your details, and tell you only what changes for you. When the air suggests a stage is coming, we send a heads-up first.</p>
+  <p class="mute" style="font-size:13px"><b>Words you'll see.</b> AQI: the air quality number, higher is worse. PUC: your vehicle's pollution certificate. BS-IV: the emission standard of most cars sold from 2010 to early 2020. Hybrid: school or online, the parent chooses.</p>
+  <button class="cta" type="button" id="howclose">Got it</button>
+</dialog>
+<nav class="nav" role="tablist" aria-label="Main" id="nav"></nav>
+</div>
+
+<script>
+{
+  const $ = (i) => document.getElementById(i);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const NAMES = ["No stage", "Stage I", "Stage II", "Stage III", "Stage IV"], ROMAN = ["", "I", "II", "III", "IV"];
+  const COLORS = ["#1F6F54", "#A16207", "#C2410C", "#B91C1C", "#6B21A8"];
+  const bandOf = (v) => v > 450 ? 4 : v > 400 ? 3 : v > 300 ? 2 : v > 200 ? 1 : 0;
+  const cat = (v) => v > 450 ? "Severe+" : v > 400 ? "Severe" : v > 300 ? "Very Poor" : v > 200 ? "Poor" : v > 100 ? "Moderate" : "Satisfactory";
+  const when = (t) => new Date(t).toLocaleString("en-IN", { weekday: "short", hour: "numeric", hour12: true });
+  const day = (d) => /^\d{4}-\d{2}-\d{2}/.test(d || "") ? new Date(d.slice(0, 10) + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : d || "";
+  const hhmm = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true });
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let key = store.get("gw-key"), me = null, M = null, S = null;
+  const start = location.hash.slice(1);
+  if (start.startsWith("k=")) { key = start.slice(2); store.set("gw-key", key); history.replaceState(null, "", location.pathname); }
+  const api = async (path, opt = {}) => {
+    const r = await fetch(path, { ...opt, headers: { "content-type": "application/json", ...(key ? { "x-gw-key": key } : {}), ...opt.headers } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "Request failed");
+    return j;
+  };
+  const toast = (t) => { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2800); };
+  const note = (id, t) => ($(id).innerHTML = t ? `<div class="msg">${esc(t)}</div>` : "");
+  const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = { car: '<path d="M5 16v-5l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/>', school: '<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c1.5 1.5 8.5 1.5 10 0v-4.5M21 9v5"/>', work: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>', health: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>', more: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/>',
+    today: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', ask: '<path d="M4 5h16v11H9l-5 4z"/>', air: '<path d="M4 19V10M10 19V5M16 19v-7M21 19H3"/>', orders: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>', profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', admin: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>' };
+
+  // tabs
+  const TABS = ["today", "ask", "air", "orders", "profile", "admin"].filter((t) => t !== "admin" || start === "admin");
+  $("nav").innerHTML = TABS.map((t) => `<button role="tab" id="t-${t}" type="button"><span>${svg(IC[t])}</span>${{ profile: "You", orders: "Updates" }[t] || t[0].toUpperCase() + t.slice(1)}</button>`).join("");
+  const wide = matchMedia("(min-width:1100px)");
+  const go = (t) => { if (wide.matches && t === "ask") { t = "today"; setTimeout(() => $("q").focus(), 0); } for (const u of ["today", "ask", "air", "orders", "profile", "admin"]) { $("t-" + u)?.setAttribute("aria-selected", u === t); $("v-" + u).hidden = u !== t; } scrollTo({ top: 0 }); };
+  for (const t of TABS) $("t-" + t).onclick = () => go(t);
+  go(TABS.includes(start) ? start : "today");
+  $("who").onclick = () => go("profile");
+  addEventListener("click", (e) => { if (e.target.closest("[data-how]")) $("how").showModal(); });
+  $("howclose").onclick = () => $("how").close();
+
+  // The You tab shows one of: signed-out choices, the setup/edit form, or the signed-in summary.
+  const setP = (m) => {
+    $("p-out").hidden = m !== "out"; $("p-in").hidden = m !== "view"; $("f").hidden = m !== "setup" && m !== "edit";
+    const edit = m === "edit";
+    $("fsteps").hidden = edit; $("ftitle").textContent = edit ? "Edit your details" : "Step 2: check your details";
+    $("fsub").textContent = edit ? "Change anything and save. What applies to you updates straight away." : "Fix anything we got wrong, add your email, and you're set.";
+    $("fsave").textContent = edit ? "Save changes" : "Save and start alerts";
+    $("email").readOnly = edit; $("emailhelp").textContent = edit ? "Your email is your profile. To use another one, sign out and set up again." : "Alerts go to this address. No password needed.";
+    if (edit || m === "view") { note("formmsg"); $("understood").innerHTML = ""; }
+    note("savemsg");
+  };
+
+  // profile form
+  const carRow = (v = {}) => `<div class="row car" style="margin-bottom:8px">
+    <div><select class="fuel" aria-label="Fuel">${["petrol", "diesel", "cng", "electric"].map((f) => `<option ${v.fuel === f ? "selected" : ""}>${f}</option>`).join("")}</select></div>
+    <div><input class="year" inputmode="numeric" aria-label="Year" placeholder="Year" value="${esc(v.year || "")}"></div>
+    <div><select class="bs" aria-label="BS norm"><option value="">Emission norm: we work it out</option>${[3, 4, 6].map((b) => `<option value="${b}" ${v.bs === b ? "selected" : ""}>BS-${b === 6 ? "VI" : b === 4 ? "IV" : "III"}</option>`).join("")}</select></div>
+    <div><input class="label" aria-label="Car name" value="${esc(v.label || "")}" placeholder="Name, e.g. Creta"></div></div>`;
+  const kidRow = (c = {}) => `<div class="row kid" style="margin-bottom:8px">
+    <div><input class="cls" inputmode="numeric" aria-label="Class" placeholder="Class (0 = nursery)" value="${esc(c.class ?? "")}"></div>
+    <div><input class="school" aria-label="School area" value="${esc(c.school || "")}" placeholder="School area"></div></div>`;
+  $("addcar").onclick = () => $("cars").insertAdjacentHTML("beforeend", carRow());
+  $("addkid").onclick = () => $("kids").insertAdjacentHTML("beforeend", kidRow());
+  const fill = (p) => {
+    $("name").value = p.name || ""; $("home").value = p.home || p.home_district || ""; $("work").value = p.work || p.work_district || "";
+    $("cars").innerHTML = (p.vehicles || []).map(carRow).join("");
+    $("kids").innerHTML = (p.children || []).map((c) => kidRow({ class: c.class, school: c.school || c.school_district })).join("");
+    $("health").value = (p.health || []).join(", ");
+  };
+  const read = () => ({
+    name: $("name").value, home: $("home").value, work: $("work").value,
+    vehicles: [...document.querySelectorAll(".car")].map((r) => ({ fuel: r.querySelector(".fuel").value, year: +r.querySelector(".year").value || null, bs: +r.querySelector(".bs").value || undefined, label: r.querySelector(".label").value || undefined })),
+    children: [...document.querySelectorAll(".kid")].filter((r) => r.querySelector(".cls").value !== "").map((r) => ({ class: +r.querySelector(".cls").value, school: r.querySelector(".school").value || $("home").value })),
+    health: $("health").value.split(",").map((s) => s.trim()).filter(Boolean),
+  });
+  const BS = { 3: "BS-III", 4: "BS-IV", 6: "BS-VI" };
+  $("read").onclick = async () => {
+    const text = $("say").value.trim();
+    if (text.length < 8) { note("readmsg", "Type a sentence about yourself first: where you live and work, your car, your children's classes. Or use the short form instead."); $("say").focus(); return; }
+    const b = $("read"), old = b.innerHTML; b.disabled = true; b.textContent = "Reading your sentence…"; note("readmsg");
+    try {
+      const r = await api("/profile/parse", { method: "POST", body: JSON.stringify({ text }) });
+      const p = r.profile;
+      if (p) fill(p);
+      setP("setup"); go("profile");
+      note("formmsg", p ? `Here's what we understood from your sentence.${p.questions?.length ? " " + p.questions.join(" ") : ""}` : r.error);
+      $("understood").innerHTML = p ? [p.home_district, ...(p.vehicles || []).map((v) => [v.label || v.fuel + " car", BS[v.bs]].filter(Boolean).join(" · ")), ...(p.children || []).map((c) => "Class " + c.class), p.work_district && "Works in " + p.work_district, ...(p.health || [])].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("") : "";
+      $("email").focus({ preventScroll: true });
+    } catch (e) { note("readmsg", e.message); }
+    b.disabled = false; b.innerHTML = old;
+  };
+
+  // today
+  const impHtml = (i) => `<div class="imp"><b>${esc(i.title)}</b>${esc(i.text)} ${esc(i.advice)}${i.uncertain ? " We couldn't tell your car's BS norm from its year; set it under You." : ""}<details class="q"><summary>See the official wording</summary><blockquote>GRAP Stage ${ROMAN[i.stage]}, rule ${esc(i.rule)}: “${esc(i.clause)}”</blockquote></details></div>`;
+  const vrow = (k, label, verdict, tone, tag, items, extra) => `<details class="vr"><summary><span class="ic ${tone}">${svg(IC[k])}</span><span class="tx"><small>${esc(label)}</small><b class="${tone}">${esc(verdict)}</b></span><span class="tag">${esc(tag)}</span></summary><div class="why">${items.map(impHtml).join("")}${extra ? `<div class="imp">${esc(extra)}</div>` : ""}</div></details>`;
+  const renderToday = () => {
+    $("welcome").hidden = !!M; $("dash").hidden = !M; $("who").hidden = !M;
+    $("confirm").hidden = !(M && store.get("gw-confirm") === M.email);
+    $("youhint").textContent = M ? "Profile and alerts" : "Set up or sign in"; fit();
+    if (!M) return;
+    $("confirmtxt").textContent = `One step left: AWS sent a confirmation email to ${M.email}. Click the link in it, or alerts can't reach you.`;
+    { const p = M.profile, BSN = { 3: "BS-III", 4: "BS-IV", 6: "BS-VI" }, f = [["Home", p.home || p.home_district], ["Work", p.work || p.work_district], ["Car", (p.vehicles || []).map((v) => [v.label || v.fuel + " car", BSN[v.bs]].filter(Boolean).join(", ")).join("; ")], ["School", (p.children || []).map((c) => "Class " + c.class).join(", ")], ["Health", (p.health || []).join(", ")]];
+      $("pav").textContent = (p.name || M.email || "?").trim()[0].toUpperCase(); $("pname").textContent = p.name || "Your profile"; $("pemail").textContent = M.email;
+      $("pfacts").innerHTML = f.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || "Not given")}</dd>`).join("");
+      $("palerts").textContent = `We email you when a government order changes something for you. Heads-up emails, sent when the air suggests an order is coming: ${M.prefs?.early_warnings === false ? "off" : "on"}.`;
+      if ($("p-in").hidden && $("f").hidden) setP("view"); }
+    const p = M.profile, imps = M.impacts || [], now = S?.aqi?.now, pick = (re) => imps.filter((i) => re.test(i.rule)), tags = (xs) => xs.length ? `${xs.length} rule${xs.length > 1 ? "s" : ""}` : "No restriction";
+    $("who").textContent = (p.name || M.email || "?").trim()[0].toUpperCase();
+    $("hello").textContent = `Your day${p.name ? ", " + p.name : ""}`;
+    const r = [];
+    if (p.vehicles?.length) { const xs = pick(/^(III\.4|I\.11|I\.9|II\.5)$/), no = xs.find((i) => /^(III\.4|I\.11)$/.test(i.rule)), v = p.vehicles[0]; r.push(vrow("car", `Drive ${v.label ? "the " + v.label.replace(/^\d{4}\s+/, "") : "your car"}`, no ? "No, not allowed" : xs.some((i) => i.rule === "I.9") ? "Yes, carry your PUC" : "Yes", no ? "bad" : "ok", tags(xs), [...xs].sort((a, b) => b.stage - a.stage), (M.clear || []).join(" "))); }
+    if (p.children?.length) { const xs = pick(/^(III\.8|IV\.4)$/); r.push(vrow("school", `School, class ${p.children.map((c) => c.class).join(" and ")}`, xs.length ? "Hybrid: school or online" : "Open as usual", xs.length ? "warn" : "ok", tags(xs), xs, xs.length ? "" : "Nothing in force today changes school for your child. At Stage III, classes up to 5 go hybrid (school or online, your choice). At Stage IV, classes 6 to 9 and 11 do too.")); }
+    if (p.work_district) { const xs = pick(/^(III\.9|II\.charter)$/), x = xs.find((i) => i.rule === "III.9"); r.push(vrow("work", `Office in ${p.work_district}`, x ? "Work from home possible" : xs.length ? "Work from home advised" : "As usual", x ? "warn" : xs.length ? "info" : "ok", tags(xs), xs, xs.length ? "" : "No restriction on offices today.")); }
+    { const xs = pick(/^IV\.charter$/), who = p.health?.[0]; r.push(vrow("health", who ? `Outdoors · ${who}` : "Going outdoors", xs.length ? "Stay indoors" : now > 300 ? "Limit time outside" : now > 200 ? "Go easy outside" : "Fine today", xs.length || now > 300 ? "bad" : now > 200 ? "warn" : "ok", now ? "Air " + now : "", xs, xs.length ? "" : now > 200 ? `Delhi's air quality number (AQI) is about ${now}, which counts as ${cat(now)}. Air is usually worst late at night and early morning, and least bad mid-afternoon. A well-fitted N95 helps outdoors. Not medical advice.` : "No special precautions needed today.")); }
+    { const xs = pick(/^(III\.charter|IV\.5)$/); if (xs.length) r.push(vrow("more", "Also in force", xs[0].title, "info", tags(xs), xs)); }
+    $("rows").innerHTML = r.join("");
+    const notes = M.notes || [];
+    $("notes").innerHTML = notes.length ? notes.map((n) => `<details class="vr"><summary><span class="ic ${n.order === "early-warning" ? "warn" : "info"}">${svg(IC[n.order === "early-warning" ? "more" : "orders"])}</span><span class="tx"><small>${esc(new Date(n.sent).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}</small><b style="font-size:16px">${esc(n.subject.replace(/^(GRAP Watch|Hawa Khabar)[: ]*/i, "").replace(/^./, (c) => c.toUpperCase()))}</b></span></summary><div class="why"><div class="imp" style="white-space:pre-wrap">${esc(n.body)}</div></div></details>`).join("") : `<div class="vr"><summary style="cursor:default"><span class="tx"><small>Nothing yet</small><span>You get an email only when your situation changes.</span></span></summary></div>`;
+    $("prefs").textContent = `Heads-ups ${M.prefs?.early_warnings === false ? "off" : "on"}`;
+  };
+  const showMe = (r) => { M = { ...M, ...r }; me = M.profile; renderToday(); if (S) renderHero(); };
+
+  $("f").onsubmit = async (e) => {
+    e.preventDefault();
+    const b = e.submitter; b.disabled = true; note("savemsg");
+    try {
+      const r = await api("/profile", { method: "POST", body: JSON.stringify({ email: $("email").value, profile: read() }) });
+      key = r.key; store.set("gw-key", key); M = { email: $("email").value }; fill(r.profile);
+      if (r.subscribed) store.set("gw-confirm", M.email);
+      showMe(await api("/me")); setP("view"); go("today");
+      toast(r.subscribed ? "You're set up. One step left: confirm your email." : "Saved");
+    } catch (err) { note("savemsg", err.message); }
+    b.disabled = false;
+  };
+  $("signout").onclick = () => { store.set("gw-key", ""); location.replace(location.pathname); };   // profile stays saved; a sign-in link opens it again
+  const sendLink = async (email, msgId) => {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return note(msgId, "Enter the email you signed up with.");
+    await api("/recover", { method: "POST", body: JSON.stringify({ email }) }).catch(() => {});
+    note(msgId, `If ${email} has a profile, a sign-in link is on its way. Open it on the device you want to use.`);
+  };
+  $("recover").onclick = () => sendLink($("semail").value.trim(), "recmsg");
+  $("relink").onclick = () => sendLink(M.email, "inmsg");
+  $("p-start").onclick = () => { go("today"); $("say").focus(); };
+  $("w-signin").onclick = () => { setP("out"); go("profile"); $("semail").focus({ preventScroll: true }); };
+  $("w-form").onclick = () => { fill({ vehicles: [{}], children: [] }); note("formmsg"); $("understood").innerHTML = ""; setP("setup"); go("profile"); };
+  $("p-edit").onclick = () => { fill(M.profile); $("email").value = M.email; setP("edit"); scrollTo({ top: 0 }); };
+  $("fcancel").onclick = () => { if (M) setP("view"); else { setP("out"); go("today"); } };
+  $("confirmok").onclick = () => { store.set("gw-confirm", ""); $("confirm").hidden = true; };
+
+  // hero, air, orders
+  const renderHero = () => {
+    const { state, aqi, orders } = S, top = Math.max(0, ...(state.stages || [])), last = orders.find((o) => o.sk === state.lastOrder), live = aqi?.live;
+    $("hero").style.background = COLORS[top]; $("hero").style.setProperty("--sc", COLORS[top]);
+    const MEANS = ["No pollution restrictions today.", "Stage 1 of 4, the mildest. Vehicle pollution checks are on, so carry your pollution certificate (PUC).", "Stage 2 of 4. Mild curbs: parking costs more, and people who can are asked to work from home.", "Stage 3 of 4. Strict: older cars must stay off the road and young classes go hybrid.", "Stage 4 of 4, the emergency level. Most trucks are stopped and more classes go hybrid."];
+    $("stage").innerHTML = `<div class="hrow"><span>Pollution restrictions in Delhi NCR today</span>${aqi ? `<span class="pill">Air: ${cat(aqi.now)} (${esc(aqi.now)})</span>` : ""}</div>
+      <h1>${NAMES[top]}</h1>
+      <div class="ladder">${[1, 2, 3, 4].map((s) => `<span class="${state.stages?.includes(s) ? "on" : ""}">${ROMAN[s]}<small>${["", "Poor air", "Very poor", "Severe", "Emergency"][s]}</small></span>`).join("")}</div>
+      <p>${MEANS[top]}${last ? ` ${esc(NAMES[last.stage])} was ${last.action === "revoke" ? "lifted" : "switched on"} on ${esc(day(last.order_date))}.` : ""}${aqi && !live ? " The air number is an estimate." : ""}</p>
+      <button class="hlink" type="button" data-how>What do the stages mean?</button>`;
+    $("livetxt").textContent = `Live ${hhmm()}`;
+    $("foot").textContent = `Based on ${orders.length} government order${orders.length === 1 ? "" : "s"} · checks again every minute`;
+    if (!aqi) return;
+    let risk = aqi.risk || (aqi.peakBand > top ? { band: aqi.peakBand, kind: "forecast" } : null);
+    if (risk && risk.band <= top) risk = null;              // already in force: no heads-up
+    $("risk").hidden = !risk;
+    if (risk) { $("risktxt").innerHTML = `<b>Heads-up: ${NAMES[risk.band]} may be coming</b>${risk.kind === "measured" ? `The air is already bad enough for it (${esc(aqi.now)}). The government may act within hours.` : `The air is forecast to get much worse by ${esc(when(aqi.peakAt))}.`} Nothing has changed yet. Tap to see what it would mean for you.`; $("risk").onclick = () => ask(`What happens to me if ${NAMES[risk.band]} is invoked?`); }
+    const mine = live && me ? [me.home_district, me.work_district].filter((d, i, a) => d && a.indexOf(d) === i && live.byDistrict[d] != null) : [];
+    const max = Math.max(470, ...aqi.series.map((x) => x.aqi)), frac = Math.min(1, aqi.now / 500);
+    $("chart").innerHTML = `<div class="chart">${[[300, "Stage II"], [400, "Stage III"], [450, "Stage IV"]].map(([v, n]) => `<div class="th" style="bottom:${(v / max) * 100}%"><span>${n} · ${v}</span></div>`).join("")}${aqi.series.map((x) => `<i style="height:${(x.aqi / max) * 100}%;--c:${COLORS[bandOf(x.aqi)]}" title="${esc(when(x.t))}: ${esc(x.aqi)}"></i>`).join("")}</div>
+      <div class="xl">${aqi.series.filter((_, i) => i % 5 === 0).map((x) => `<span>${esc(when(x.t))}</span>`).join("")}</div>`;
+    $("scale").innerHTML = `<div class="scale">${[[200, "#9AA5B1"], [100, COLORS[1]], [100, COLORS[2]], [50, COLORS[3]], [50, COLORS[4]]].map(([w, c]) => `<b style="width:${w / 5}%;background:${c}"></b>`).join("")}<u style="left:${frac * 100}%">Now ${esc(aqi.now)}</u></div><div class="sl"><span style="width:40%">Below 201: no stage</span><span style="width:20%">Stage I</span><span style="width:20%">Stage II</span><span style="width:10%">III</span><span style="width:10%">IV</span></div>`;
+    $("airhint").textContent = live ? "Measured at CPCB stations" : "Model estimate for Delhi";
+    $("stations").innerHTML = live ? `<p class="mute" style="font-size:13.5px;margin:4px 0 6px">CPCB readings of ${esc(live.updated)}. Your areas first.</p>` + [...live.stations].sort((a, b) => mine.includes(b.district) - mine.includes(a.district) || b.aqi - a.aqi).slice(0, 14).map((s) => `<div class="st" style="--c:${COLORS[bandOf(s.aqi)]}"><div>${esc(s.name)}<div style="width:${Math.min(100, s.aqi / 5)}%"></div></div><em>${esc(s.aqi)}</em></div>`).join("")
+      : `<p class="mute" style="margin-top:8px;font-size:14px">Live readings from monitoring stations aren't connected right now, so the number shown is an estimate for Delhi as a whole. The official figure can differ.</p>`;
+  };
+  const timeline = (orders) => orders.length ? orders.map((o) => {
+    const c = o.action === "revoke" ? "#0E7A4E" : o.action === "invoke" ? COLORS[o.stage] : "var(--mute)";
+    const what = o.action === "other" ? "Other order (no stage change)" : o.action === "unread" ? "Could not read" : `${NAMES[o.stage]} ${o.action === "revoke" ? "lifted" : "switched on"}`;
+    return `<li style="--c:${c}"><b>${esc(what)}</b><p class="mute" style="font-size:13px">${esc(day(o.order_date || o.sk.slice(0, 10)))}${o.aqi_readings?.length ? " · air quality " + esc(o.aqi_readings.at(-1).aqi) : ""}${o.readBy === "admin" ? " · stage entered by admin" : ""}</p><p style="font-size:14px">${esc(o.summary)}</p>${o.quote ? `<details class="q"><summary>See the official wording</summary><blockquote>${esc(o.quote)}</blockquote></details>` : ""}</li>`;
+  }).join("") : `<li><p class="mute">No orders uploaded yet.</p></li>`;
+  const loadState = async () => { S = await api("/state"); renderHero(); renderToday(); $("tl").innerHTML = $("tl2").innerHTML = timeline(S.orders); };
+
+  // admin
+  $("up").onclick = async () => {
+    const f = $("pdf").files[0]; if (!f) return note("upmsg", "Choose a PDF first.");
+    const b = $("up"); b.disabled = true; note("upmsg", "Uploading…");
+    try {
+      const { url, headers } = await api("/upload-url", { method: "POST", headers: { "x-gw-admin": $("apass").value }, body: JSON.stringify({ name: f.name, stage: $("ostage").value, action: $("oaction").value, date: $("odate").value }) });
+      const r = await fetch(url, { method: "PUT", headers, body: f });
+      if (!r.ok) throw new Error("Upload failed");
+      note("upmsg", "Uploaded. Reading the order and alerting affected people; this page updates by itself.");
+      let n = 0; const t = setInterval(async () => { await loadState(); if (key) showMe(await api("/me")); if (++n > 9) clearInterval(t); }, 8000);
+    } catch (e) { note("upmsg", e.message); }
+    b.disabled = false;
+  };
+
+  // demo controls (admin)
+  document.querySelector(".demo").onclick = async (e) => {
+    const b = e.target.closest("[data-demo]"); if (!b) return;
+    if (!$("apass").value) return note("demomsg", "Enter the admin passcode above first.");
+    b.disabled = true; note("demomsg", "Working…");
+    try {
+      const r = await api("/admin/demo", { method: "POST", headers: { "x-gw-admin": $("apass").value }, body: JSON.stringify({ action: b.dataset.demo }) });
+      note("demomsg", r.ok);
+      let n = 0; const t = setInterval(async () => { await loadState(); if (key) showMe(await api("/me")); if (++n > 6) clearInterval(t); }, 6000);
+    } catch (err) { note("demomsg", err.message); }
+    b.disabled = false;
+  };
+
+  // chat agent
+  const LABEL = { update_my_profile: "Updated your profile", set_alerts: "Changed your alerts", get_grap_status: "Checked the stage", get_air_quality: "Checked the air", check_my_situation: "Checked your situation", what_if_stage: "Ran a what-if", search_rules: "Looked up the official rules", list_orders: "Read the orders" };
+  const convo = [];
+  const say = (role, html) => { const d = document.createElement("div"); d.className = "bub" + (role === "user" ? " u" : ""); d.innerHTML = html; $("chat").appendChild(d); $("chat").scrollTop = $("chat").scrollHeight; return d; };
+  const fit = () => wide.matches || document.documentElement.style.setProperty("--chrome", document.querySelector(".bar").offsetHeight + $("nav").offsetHeight + "px");   // chat height = screen minus top bar and tab bar
+  addEventListener("resize", fit); fit();
+  const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\n)\s*[-*]\s+/g, "$1• ").replace(/\*(\S[^*\n]*?)\*/g, "$1");
+  const answer = (reply, steps = []) => {
+    // Every answer opens with a one-line verdict, shown as a heading.
+    const t = String(reply).trim(), nl = t.indexOf("\n"), m1 = nl > 0 ? null : t.match(/^(.{4,80}?[.!?])\s+([\s\S]+)/);
+    const first = (nl > 0 ? t.slice(0, nl) : m1 ? m1[1] : "").replace(/\*\*/g, "").trim(), rest = (nl > 0 ? t.slice(nl) : m1 ? m1[2] : "").trim();
+    const plainV = first && rest && first.length <= 90 && !/^[-*•]/.test(first);
+    const ids = [...new Set(t.match(/\b(?:IV|III|II|I)\.(?:\d+|charter)\b/g) || [])];
+    return (steps.length ? `<div class="did">${steps.filter((x, i) => steps.findIndex((y) => y.tool === x.tool && JSON.stringify(y.args) === JSON.stringify(x.args)) === i).map((x) => `<span>${esc(LABEL[x.tool] || x.tool)}${x.args?.stage ? ` (Stage ${esc(ROMAN[x.args.stage] || x.args.stage)})` : x.args?.keyword ? `: ${esc(x.args.keyword)}` : ""}</span>`).join("")}</div>` : "")
+      + (plainV ? `<span class="v">${esc(first)}</span>${rich(rest)}` : rich(t))
+      + (ids.length ? `<div class="cl">${ids.map((i) => `<span>Rule ${i}</span>`).join("")}</div>` : "");
+  };
+  const ask = async (text) => {
+    if (!text.trim()) return;
+    if (!wide.matches) go("ask"); say("user", esc(text)); convo.push({ role: "user", content: text }); $("q").value = "";
+    const wait = say("assistant", `<span class="dots"><i></i><i></i><i></i></span>`);
+    try {
+      const r = await api("/chat", { method: "POST", body: JSON.stringify({ messages: convo }) });
+      wait.remove(); say("assistant", answer(r.reply, r.steps)); convo.push({ role: "assistant", content: r.reply });
+      if (r.steps?.some((x) => /update_my_profile|set_alerts/.test(x.tool))) { const m = await api("/me"); showMe(m); setP("view"); toast("Profile updated"); }   // the agent changed something: show it
+    } catch (e) { wait.textContent = e.message; }
+  };
+  $("chips").innerHTML = ["Can I drive to work tomorrow?", "What if Stage IV comes?", "Is a morning walk safe?", "What do the stages mean?", "Are trucks allowed into Delhi?"].map((c) => `<button type="button">${c}</button>`).join("");
+  $("chips").onclick = (e) => e.target.matches("button") && (/stages mean/.test(e.target.textContent) ? $("how").showModal() : ask(e.target.textContent));
+  $("askf").onsubmit = (e) => { e.preventDefault(); ask($("q").value); };
+  say("assistant", "Ask me about the rules in force, the air, or what a stage change would mean for you. Tell me when something changes, like a new car, and I'll update your profile.");
+
+  setInterval(() => loadState().catch(() => ($("livetxt").textContent = "Reconnecting")), 60000);   // keep the stage and air live
+  loadState().catch(() => ($("livetxt").textContent = "Offline"));
+  setP("out"); fill({ vehicles: [{}], children: [] });
+  if (key) api("/me").then((r) => showMe(r)).catch(() => {});
+}
+</script>
+</body>
+</html>

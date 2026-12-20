@@ -1,0 +1,108 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Hawa Khabar - personal alerts for Delhi NCR pollution (GRAP) orders
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    CodeUri: src/
+    MemorySize: 512
+    Timeout: 30
+    Environment:
+      Variables:
+        TABLE: !Ref Table
+        BUCKET: !Sub hawakhabar-orders-${AWS::AccountId}-${AWS::Region}
+        TOPIC: !Ref Alerts
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+
+  Orders:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub hawakhabar-orders-${AWS::AccountId}-${AWS::Region}
+      CorsConfiguration:
+        CorsRules:
+          - { AllowedMethods: [PUT], AllowedOrigins: ["*"], AllowedHeaders: ["*"] }
+
+  Alerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Hawa Khabar
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+
+  ApiFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.api
+      Timeout: 60
+      Events:
+        Page: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /, Method: GET } }
+        Any: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: "/{proxy+}", Method: ANY } }
+      Policies:
+        - SSMParameterReadPolicy: { ParameterName: hawakhabar/admin-key }
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - S3CrudPolicy: { BucketName: !Sub "hawakhabar-orders-${AWS::AccountId}-${AWS::Region}" }
+        - Statement:
+            - Effect: Allow
+              Action: [sns:Subscribe, sns:Publish]
+              Resource: !Ref Alerts
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, "bedrock-mantle:*"]
+              Resource: "*"
+
+  OrderFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.onOrder
+      Timeout: 300
+      MemorySize: 1024
+      Events:
+        Upload:
+          Type: S3
+          Properties:
+            Bucket: !Ref Orders
+            Events: s3:ObjectCreated:*
+            Filter: { S3Key: { Rules: [{ Name: prefix, Value: orders/ }] } }
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - S3ReadPolicy: { BucketName: !Sub "hawakhabar-orders-${AWS::AccountId}-${AWS::Region}" }
+        - SNSPublishMessagePolicy: { TopicName: !GetAtt Alerts.TopicName }
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, "bedrock-mantle:*"]
+              Resource: "*"
+
+  AqiFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.aqiTick
+      Timeout: 90
+      Events:
+        Monitor:
+          Type: ScheduleV2
+          Properties: { ScheduleExpression: rate(15 minutes), Name: hawakhabar-monitor }
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - SSMParameterReadPolicy: { ParameterName: hawakhabar/datagov-key }
+        - SNSPublishMessagePolicy: { TopicName: !GetAtt Alerts.TopicName }
+
+Outputs:
+  AppUrl:
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/
+  Bucket:
+    Value: !Ref Orders
+  TableName:
+    Value: !Ref Table

@@ -1,0 +1,150 @@
+{
+  "schedule": "2026-09-29",
+  "source": "Graded Response Action Plan (GRAP) for NCR, revision 29.09.2026, caqm.nic.in",
+  "hvd": [
+    "Delhi",
+    "Gurugram",
+    "Faridabad",
+    "Sonipat",
+    "Ghaziabad",
+    "Gautam Buddha Nagar"
+  ],
+  "schoolDistricts": [
+    "Delhi",
+    "Gurugram",
+    "Faridabad",
+    "Ghaziabad",
+    "Gautam Buddha Nagar"
+  ],
+  "rules": [
+    {
+      "id": "I.11",
+      "stage": 1,
+      "kind": "overaged",
+      "title": "Very old vehicles are off the road",
+      "clause": "Strictly enforce NGT / Hon’ble Supreme Court orders regarding ban on plying of overaged diesel / petrol vehicles and other restrictions as per extant statutes.",
+      "impact": "Your {vehicle} is past the age limit (diesel 10 years, petrol 15 years in NCR) and can be impounded.",
+      "advice": "Keep it parked; use metro, bus or a CNG/EV cab."
+    },
+    {
+      "id": "I.9",
+      "notify": false,
+      "stage": 1,
+      "kind": "driver",
+      "title": "Pollution certificate (PUC) checks",
+      "clause": "Strict vigilance and enforcement of PUC norms for vehicles and stop visibly polluting vehicles by impounding and / or levying maximum penalty.",
+      "impact": "Traffic police are checking pollution certificates (PUC).",
+      "advice": "Make sure your PUC certificate is valid before driving."
+    },
+    {
+      "id": "II.5",
+      "notify": false,
+      "stage": 2,
+      "kind": "anycar",
+      "title": "Parking costs more",
+      "clause": "Enhance vehicle parking fees to discourage private transport.",
+      "impact": "Parking will cost more to discourage private cars.",
+      "advice": "Metro or bus is cheaper this week; carpool if you must drive."
+    },
+    {
+      "id": "II.charter",
+      "notify": false,
+      "stage": 2,
+      "kind": "work",
+      "title": "Work from home if you can",
+      "clause": "People, whose positions allow working from home, may work from home.",
+      "impact": "The citizen charter asks people who can to work from home.",
+      "advice": "Ask your manager about working from home on the worst days."
+    },
+    {
+      "id": "III.4",
+      "stage": 3,
+      "kind": "vehicle",
+      "fuels": {
+        "petrol": 3,
+        "diesel": 4
+      },
+      "title": "Older cars are not allowed",
+      "clause": "NCR State Govts. / GNCTD to impose strict restrictions on plying of BS III petrol and BS IV diesel or below standard Light Motor Vehicles (LMVs) (4 wheelers) in Delhi and in the High Vehicle Density (HVD) districts of Gurugram, Faridabad, Sonipat, Ghaziabad and Gautam Budha Nagar.",
+      "impact": "Your {vehicle} cannot be driven in {districts}.",
+      "advice": "Take the metro, a CNG/EV cab, or carpool in a BS-VI car. Vehicles adapted for persons with disabilities are exempt.",
+      "lifted": "Your {vehicle} can be driven again in {districts}."
+    },
+    {
+      "id": "III.8",
+      "stage": 3,
+      "kind": "school",
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "title": "Classes up to 5 go hybrid",
+      "clause": "State Govts. in the NCR and the GNCTD to mandatorily conduct classes in schools for children up to class V in a “Hybrid” mode i.e., both in physical and online mode (wherever online mode is feasible) in the territorial jurisdiction of the NCT of Delhi and in the districts of Gurugram, Faridabad, Ghaziabad and Gautam Buddha Nagar.",
+      "impact": "School for your class {class} child moves to hybrid mode; online is your choice.",
+      "advice": "Watch for your district's education circular for exact dates; it can be stricter.",
+      "lifted": "School for your class {class} child can return to normal classes (check your school's notice)."
+    },
+    {
+      "id": "III.9",
+      "stage": 3,
+      "kind": "work",
+      "title": "Offices may go half work-from-home",
+      "clause": "NCR State Governments / GNCTD to take a decision on allowing public, municipal and private offices to work on 50% strength and the rest to work from home.",
+      "impact": "Your state may order offices to run at 50% strength with the rest working from home.",
+      "advice": "Check with your employer; plan a metro route for office days.",
+      "lifted": "The 50% work-from-home measure is lifted.",
+      "notify": false
+    },
+    {
+      "id": "III.charter",
+      "notify": false,
+      "stage": 3,
+      "kind": "everyone",
+      "title": "Postpone get-togethers",
+      "clause": "Postpone private gatherings that increase traffic and outdoor exposure.",
+      "impact": "The citizen charter asks people to postpone private gatherings.",
+      "advice": "Move outdoor plans indoors or to a later date."
+    },
+    {
+      "id": "IV.4",
+      "stage": 4,
+      "kind": "school",
+      "classes": [
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "title": "Classes 6 to 9 and 11 go hybrid",
+      "clause": "State Govts. in the NCR and the GNCTD to mandatorily conduct classes in schools for children even for higher classes i.e. from class VI to IX and XI in a “Hybrid” mode i.e., both in physical and online mode (wherever online mode is feasible) in the territorial jurisdiction of the NCT of Delhi and in the districts of Gurugram, Faridabad, Ghaziabad and Gautam Buddha Nagar.",
+      "impact": "School for your class {class} child moves to hybrid mode; online is your choice.",
+      "advice": "Watch for your district's education circular for exact dates.",
+      "lifted": "Hybrid classes for your class {class} child are lifted (check your school's notice)."
+    },
+    {
+      "id": "IV.5",
+      "stage": 4,
+      "kind": "everyone",
+      "title": "Emergency steps are possible",
+      "clause": "State Governments may consider additional emergency measures like closure of colleges/ educational institutions and closure of non-emergency commercial activities, permitting running of vehicles on odd-even basis of registration numbers etc.",
+      "impact": "Your state may add odd-even driving, college closures or shut non-emergency businesses.",
+      "advice": "Keep a no-car plan ready for the next few days.",
+      "lifted": "Emergency measures like odd-even are no longer on the table."
+    },
+    {
+      "id": "IV.charter",
+      "stage": 4,
+      "kind": "health",
+      "title": "People at risk should stay indoors",
+      "clause": "Children, pregnant women, elderly and those with respiratory, cardiovascular, cerebrovascular or other chronic diseases to avoid outdoor activities and stay indoors, as much as possible. If required to move outdoors, they are advised to wear mask.",
+      "impact": "{who} should stay indoors as much as possible and wear a mask outside.",
+      "advice": "Keep windows shut at peak hours, run an air purifier if you have one, keep medicines handy.",
+      "lifted": "Outdoor advice eases for {who}, but keep checking the air."
+    }
+  ]
+}
